@@ -1,0 +1,32 @@
+server:
+  listen: 8080
+  workers: 4
+
+  upstreams:
+    - id: jsonplaceholder
+      url: jsonplaceholder.typicode.com
+
+    - id: dummy
+      url: dummyjson.url
+
+  headers:
+    - key: x-forward-for
+      value: "$ip"
+    
+    - key: Authorization
+      value: 'Bearer xyz'
+
+
+  rules:
+    - path: /
+      upstreams: 
+        - jsonplaceholder
+
+    - path: /api
+      upstreams:
+        - dummy
+
+    
+
+
+
